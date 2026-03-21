@@ -1,10 +1,10 @@
-// service-worker.js — 工程坡计算器 PWA
-var CACHE_NAME = 'gcp-pwa-cache-v324';
-var ASSETS = [
-  './',
-  './P324.html',
+/* Service Worker for P326 PWA - Cache-first strategy */
+var CACHE_NAME = 'p326-v1';
+var ASSETS_TO_CACHE = [
+  './P326.html',
   './manifest.json',
-  './icon-48.png',
+  './icon-16.png',
+  './icon-32.png',
   './icon-72.png',
   './icon-96.png',
   './icon-128.png',
@@ -12,31 +12,32 @@ var ASSETS = [
   './icon-152.png',
   './icon-180.png',
   './icon-192.png',
-  './icon-256.png',
   './icon-384.png',
-  './icon-512.png'
+  './icon-512.png',
+  './favicon-16.png',
+  './favicon-32.png'
 ];
 
-// 安装阶段：预缓存所有静态资源
+// Install: cache all assets
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(ASSETS);
+      return cache.addAll(ASSETS_TO_CACHE);
     }).then(function() {
       return self.skipWaiting();
     })
   );
 });
 
-// 激活阶段：清理旧版本缓存
+// Activate: clean old caches
 self.addEventListener('activate', function(event) {
   event.waitUntil(
-    caches.keys().then(function(keys) {
+    caches.keys().then(function(names) {
       return Promise.all(
-        keys.filter(function(key) {
-          return key !== CACHE_NAME;
-        }).map(function(key) {
-          return caches.delete(key);
+        names.filter(function(name) {
+          return name !== CACHE_NAME;
+        }).map(function(name) {
+          return caches.delete(name);
         })
       );
     }).then(function() {
@@ -45,27 +46,24 @@ self.addEventListener('activate', function(event) {
   );
 });
 
-// 请求拦截：缓存优先，网络回退
+// Fetch: cache-first, then network
 self.addEventListener('fetch', function(event) {
   event.respondWith(
     caches.match(event.request).then(function(cached) {
       if (cached) return cached;
       return fetch(event.request).then(function(response) {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
+        if (response && response.status === 200 && response.type === 'basic') {
+          var clone = response.clone();
+          caches.open(CACHE_NAME).then(function(cache) {
+            cache.put(event.request, clone);
+          });
         }
-        var responseClone = response.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(event.request, responseClone);
-        });
         return response;
       }).catch(function() {
-        // 离线且未缓存时的降级处理
-        return new Response('离线状态，无法加载资源', {
-          status: 503,
-          statusText: 'Service Unavailable',
-          headers: new Headers({ 'Content-Type': 'text/plain; charset=utf-8' })
-        });
+        // Offline fallback
+        if (event.request.mode === 'navigate') {
+          return caches.match('./P326.html');
+        }
       });
     })
   );
