@@ -1,8 +1,8 @@
 {
   "name": "工程坡计算器",
-  "short_name": "工程坡计",
+  "short_name": "波长计算",
   "description": "工程坡计算器 - 坡长、面积、砖块、土方量、缓坡分段计算",
-  "start_url": "./P326.html",
+  "start_url": "./P3261.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -11,19 +11,16 @@
   "lang": "zh-CN",
   "categories": ["utilities", "productivity"],
   "icons": [
-    { "src": "./icon-16.png", "sizes": "16x16", "type": "image/png" },
-    { "src": "./icon-32.png", "sizes": "32x32", "type": "image/png" },
-    { "src": "./icon-72.png", "sizes": "72x72", "type": "image/png" },
-    { "src": "./icon-96.png", "sizes": "96x96", "type": "image/png" },
-    { "src": "./icon-128.png", "sizes": "128x128", "type": "image/png" },
-    { "src": "./icon-144.png", "sizes": "144x144", "type": "image/png" },
-    { "src": "./icon-152.png", "sizes": "152x152", "type": "image/png" },
-    { "src": "./icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ],
-  "screenshots": [],
-  "related_applications": [],
-  "prefer_related_applications": false
+    {"src":"./icon-16.png","sizes":"16x16","type":"image/png"},
+    {"src":"./icon-32.png","sizes":"32x32","type":"image/png"},
+    {"src":"./icon-72.png","sizes":"72x72","type":"image/png"},
+    {"src":"./icon-96.png","sizes":"96x96","type":"image/png"},
+    {"src":"./icon-128.png","sizes":"128x128","type":"image/png"},
+    {"src":"./icon-144.png","sizes":"144x144","type":"image/png"},
+    {"src":"./icon-152.png","sizes":"152x152","type":"image/png"},
+    {"src":"./icon-180.png","sizes":"180x180","type":"image/png","purpose":"any"},
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icon-384.png","sizes":"384x384","type":"image/png","purpose":"any maskable"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
 }
