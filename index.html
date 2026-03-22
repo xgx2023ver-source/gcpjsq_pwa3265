@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>工程坡计算器</title>
+    <title>工程坡计算器 PWA</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,8 +12,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#1a5276">
-    <meta name="msapplication-TileColor" content="#1a5276">
+    <meta name="theme-color" content="#4a6572">
+    <meta name="msapplication-TileColor" content="#4a6572">
     <meta name="msapplication-TileImage" content="./icon-144.png">
     <style>
         :root {
@@ -51,8 +51,8 @@
         }
 
         *, *::before, *::after { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-        html { -webkit-text-size-adjust: 100%; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 0; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); background-color: var(--bg-page); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; touch-action: manipulation; }
+        html { -webkit-text-size-adjust: 100%; background-color: #4a6572; overflow: hidden; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 0; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); background-color: var(--bg-page); color: var(--text-main); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; touch-action: manipulation; border-radius: env(safe-area-inset-top, 0px) env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-bottom, 0px); }
 
         /* 头部导航 */
         .header { background-color: var(--bg-card); height: 50px; display: flex; align-items: center; justify-content: center; padding: 0 10px; padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); box-shadow: 0 2px 8px rgba(0,0,0,0.05); z-index: 20; flex-shrink: 0; position: relative; contain: layout style; }
@@ -103,8 +103,8 @@
 
         /* 内容区域 */
         .content-area { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px; padding-left: calc(12px + env(safe-area-inset-left, 0px)); padding-right: calc(12px + env(safe-area-inset-right, 0px)); -webkit-overflow-scrolling: touch; position: relative; contain: layout; }
-        .page { display: none; opacity: 0; transform: translate3d(0, 0, 0); contain: layout style; }
-        .page.active { display: block; opacity: 1; }
+        .page { display: none; opacity: 0; transform: translate3d(0, 0, 0); contain: layout style; content-visibility: auto; contain-intrinsic-size: 100% 500px; }
+        .page.active { display: block; opacity: 1; content-visibility: visible; }
         .page.transition-right-to-left { animation: transitionRightToLeft 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
         .page.transition-left-to-right { animation: transitionLeftToRight 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
         @keyframes transitionRightToLeft { from { opacity: 0; transform: translate3d(24px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
@@ -207,9 +207,6 @@
         .fade-clear { animation: fadeOutSilent 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
         @keyframes fadeOutSilent { from { opacity: 1; } to { opacity: 0; } }
 
-
-
-
         /* 导航栏左侧按钮组 */
         .header-left-group {
             position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
@@ -230,6 +227,7 @@
             opacity: 1;
             transition: opacity 0.6s ease-out;
             pointer-events: none;
+            contain: strict;
         }
         #pwaSplash.fade-out {
             opacity: 0;
@@ -274,6 +272,55 @@
             transition: filter 0.8s ease-out, opacity 0.8s ease-out;
         }
 
+        /* ===== 首页按钮点击回弹 ===== */
+        #btnHome.hb-click {
+            animation: hbBounce 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes hbBounce {
+            0%{transform:scale(1)} 40%{transform:scale(0.85)} 100%{transform:scale(1)}
+        }
+        .nav-btn-main.nb-click {
+            animation: nbBounce 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes nbBounce {
+            0%{transform:scale(1)} 40%{transform:scale(0.90)} 100%{transform:scale(1)}
+        }
+
+        /* ===== PWA 安装横幅 ===== */
+        #pwaBar{
+            position:fixed;bottom:0;left:0;right:0;z-index:99998;
+            background:linear-gradient(135deg,#1a5276,#2e86c1);
+            color:#fff;padding:12px 16px;
+            padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+            display:none;flex-direction:column;align-items:center;gap:10px;
+            box-shadow:0 -4px 20px rgba(0,0,0,0.25);
+            contain: layout style;
+        }
+        #pwaBar.show{display:flex;animation:barUp .4s cubic-bezier(.16,1,.3,1)}
+        @keyframes barUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+        .pwa-row{display:flex;align-items:center;gap:12px;width:100%;max-width:400px}
+        .pwa-ico{width:48px;height:48px;border-radius:10px;flex-shrink:0}
+        .pwa-inf{flex:1;min-width:0}
+        .pwa-nm{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .pwa-hint{font-size:12px;opacity:.8;margin-top:2px}
+        .pwa-acts{display:flex;gap:10px;width:100%;max-width:400px}
+        .pwa-btn{flex:1;height:42px;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+        .pwa-btn:active{transform:scale(.96)}
+        .pwa-btn-go{background:#00c853;color:#fff}
+        .pwa-btn-no{background:rgba(255,255,255,.2);color:#fff}
+        /* iOS guide */
+        #iosGuide{
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:99997;
+            background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;
+        }
+        #iosGuide.show{display:flex}
+        .ios-card{background:#fff;border-radius:16px;padding:24px 20px;max-width:340px;width:100%;text-align:center}
+        .ios-card h3{font-size:18px;font-weight:700;color:#333;margin:0 0 16px}
+        .ios-step{display:flex;align-items:center;gap:12px;padding:10px 0;text-align:left;font-size:14px;color:#555;border-bottom:1px solid #f0f0f0}
+        .ios-step:last-of-type{border-bottom:none}
+        .ios-num{width:28px;height:28px;border-radius:50%;background:#1a5276;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+        .ios-close{margin-top:16px;width:100%;height:42px;border:none;border-radius:8px;background:#1a5276;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+
     </style>
 </head>
 <body>
@@ -314,7 +361,7 @@
     </div>
 
     <!-- 内容区域 -->
-    <div class="content-area">
+    <div class="content-area" id="contentArea">
         <!-- 首页 -->
         <div class="page" id="page_home">
             <div class="card home-card">
@@ -592,10 +639,33 @@
     </div>
 
     <script>
-        // --- 全局配置与状态 ---
+        // ===== 全局配置与状态 =====
         var STORAGE_KEY = 'engineering_slope_calculator_data';
 
-        // 坡长计算合并后的图标：浅灰色三角形+橘色斜线+蓝色顶点
+        // 缓存常用 DOM 元素引用（减少重复查询，低性能设备优化）
+        var DOM = {};
+
+        function cacheDOM() {
+            DOM.pages = document.querySelectorAll('.page');
+            DOM.btnHome = document.getElementById('btnHome');
+            DOM.leftGroup = document.getElementById('headerLeftGroup');
+            DOM.titleDisplay = document.getElementById('titleDisplay');
+            DOM.headerIcon = document.getElementById('headerIcon');
+            DOM.btnMore = document.getElementById('btnMoreCalculations');
+            DOM.headerControls = document.getElementById('headerControls');
+            DOM.overlay = document.getElementById('moreCalculationsOverlay');
+            DOM.menuTitle = document.getElementById('moreMenuTitle');
+            DOM.menuContainer = document.getElementById('moreMenuItemsContainer');
+            DOM.contentArea = document.getElementById('contentArea');
+            DOM.hvToggle = document.getElementById('headerVibrateToggle');
+            DOM.ovToggle = document.getElementById('overlayVibrateToggle');
+            DOM.hVoiceToggle = document.getElementById('headerVoiceToggle');
+            DOM.ovVoiceToggle = document.getElementById('overlayVoiceToggle');
+            DOM.bvToggle = document.getElementById('bottomVoiceToggle');
+            DOM.speechAvailable = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+        }
+
+        // 坡长计算合并后的图标
         var slopeCalcIcon = '<path d="M10,45 L54,45 L54,15 Z" fill="var(--icon-light-gray)" /><line x1="10" y1="45" x2="54" y2="15" stroke="var(--icon-orange)" stroke-width="3" stroke-linecap="round" /><circle cx="10" cy="45" r="3" fill="var(--icon-blue)" /><circle cx="54" cy="45" r="3" fill="var(--icon-blue)" /><circle cx="54" cy="15" r="3" fill="var(--icon-blue)" />';
 
         var PAGE_CONFIG = {
@@ -616,6 +686,7 @@
         var voiceEnabled = false;
         var vibrateEnabled = true;
         var isAnimating = false;
+        var animLockTimer = null;           // 动画锁超时兜底（防止死锁）
         var currentPageId = 'home';
         var currentCalculation = { inputs: null, result: null, pageId: null };
         var inputBuffer = {}, inputBufferTimer = {}, inputLocked = {};
@@ -625,12 +696,14 @@
         var longPressTriggered = false;
         var currentSlopeMode = 'diff';
         var _rafId = null;
+        var _lastTouchTime = 0;             // 触摸/鼠标事件去重
 
         var BUFFER_DELAY = 250;
         var LOCK_DURATION = 1000;
         var LONG_PRESS_DURATION = 500;
+        var ANIM_LOCK_TIMEOUT = 600;         // 动画锁最大持有时间（兜底）
 
-        // --- RAF 批处理工具 ---
+        // ===== RAF 批处理工具 =====
         function raf(fn) {
             if (_rafId) cancelAnimationFrame(_rafId);
             _rafId = requestAnimationFrame(fn);
@@ -640,12 +713,25 @@
             raf(function() { writeFn(); });
         }
 
-        // --- 核心功能函数 ---
+        // ===== 动画锁管理（带超时兜底，防止低性能设备死锁）=====
+        function lockAnimating() {
+            isAnimating = true;
+            if (animLockTimer) clearTimeout(animLockTimer);
+            animLockTimer = setTimeout(function() {
+                isAnimating = false;
+                animLockTimer = null;
+            }, ANIM_LOCK_TIMEOUT);
+        }
 
+        function unlockAnimating() {
+            isAnimating = false;
+            if (animLockTimer) { clearTimeout(animLockTimer); animLockTimer = null; }
+        }
+
+        // ===== 核心功能函数 =====
         function clearPageAnimations() {
-            var pages = document.querySelectorAll('.page');
-            for (var i = 0; i < pages.length; i++) {
-                pages[i].classList.remove('transition-right-to-left', 'transition-left-to-right');
+            for (var i = 0; i < DOM.pages.length; i++) {
+                DOM.pages[i].classList.remove('transition-right-to-left', 'transition-left-to-right');
             }
         }
 
@@ -656,7 +742,7 @@
             if (!currentPage || !targetPage || currentPage === targetPage) return;
             silentFadeClear();
 
-            isAnimating = true;
+            lockAnimating();
             batchDOM(function() {
                 clearPageAnimations();
                 updateHeader(pageNum);
@@ -666,7 +752,7 @@
 
             setTimeout(function() {
                 targetPage.classList.remove('transition-left-to-right', 'transition-right-to-left');
-                isAnimating = false;
+                unlockAnimating();
             }, 280);
         }
 
@@ -676,7 +762,7 @@
             var homePage = document.getElementById('page_home');
             if (!currentPage || currentPage === homePage) return;
 
-            isAnimating = true;
+            lockAnimating();
             batchDOM(function() {
                 clearPageAnimations();
                 updateHeader('home');
@@ -686,7 +772,7 @@
 
             setTimeout(function() {
                 homePage.classList.remove('transition-left-to-right');
-                isAnimating = false;
+                unlockAnimating();
             }, 280);
         }
 
@@ -695,27 +781,25 @@
             if (!config) return;
 
             currentPageId = pageIdentifier;
-            document.getElementById('titleDisplay').innerText = config.title;
-            var iconBox = document.getElementById('headerIcon');
+            DOM.titleDisplay.innerText = config.title;
 
             if (config.iconSvg) {
-                iconBox.innerHTML = '<svg class="icon-svg" viewBox="0 0 64 64">' + config.iconSvg + '</svg>';
-                iconBox.className = 'header-icon-box visible';
+                DOM.headerIcon.innerHTML = '<svg class="icon-svg" viewBox="0 0 64 64">' + config.iconSvg + '</svg>';
+                DOM.headerIcon.className = 'header-icon-box visible';
             } else {
-                iconBox.className = 'header-icon-box';
+                DOM.headerIcon.className = 'header-icon-box';
             }
 
-            document.getElementById('btnHome').style.display = config.showHome ? 'block' : 'none';
-            var leftGroup = document.getElementById('headerLeftGroup');
-            if (config.showHome) { leftGroup.classList.add('visible'); } else { leftGroup.classList.remove('visible'); }
-            document.getElementById('btnMoreCalculations').style.display = config.showMore ? 'block' : 'none';
-            document.getElementById('headerControls').style.display = pageIdentifier === 'home' ? 'flex' : 'none';
+            DOM.btnHome.style.display = config.showHome ? 'block' : 'none';
+            if (config.showHome) { DOM.leftGroup.classList.add('visible'); } else { DOM.leftGroup.classList.remove('visible'); }
+            DOM.btnMore.style.display = config.showMore ? 'block' : 'none';
+            DOM.headerControls.style.display = pageIdentifier === 'home' ? 'flex' : 'none';
 
             if (config.showMore) {
                 generateMoreMenuItems(pageIdentifier);
-                document.getElementById('moreMenuTitle').innerText = '选择其他计算';
-                document.getElementById('btnMoreCalculations').classList.remove('is-active');
-                document.getElementById('btnMoreCalculations').innerText = '其他计算';
+                DOM.menuTitle.innerText = '选择其他计算';
+                DOM.btnMore.classList.remove('is-active');
+                DOM.btnMore.innerText = '其他计算';
             } else {
                 closeMoreMenu();
             }
@@ -723,32 +807,31 @@
 
         function toggleMoreMenu() {
             if (isAnimating) return;
-            var btn = document.getElementById('btnMoreCalculations');
-            var overlay = document.getElementById('moreCalculationsOverlay');
+            var overlay = DOM.overlay;
 
             if (overlay.classList.contains('is-visible')) {
                 closeMoreMenu();
             } else {
-                btn.classList.add('is-active');
-                btn.innerText = '关闭';
+                DOM.btnMore.classList.add('is-active');
+                DOM.btnMore.innerText = '关闭';
                 overlay.classList.add('is-visible');
             }
         }
 
         function closeMoreMenu() {
-            var btn = document.getElementById('btnMoreCalculations');
-            btn.classList.remove('is-active');
-            if (btn.style.display !== 'none') btn.innerText = '其他计算';
-            document.getElementById('moreCalculationsOverlay').classList.remove('is-visible');
+            DOM.btnMore.classList.remove('is-active');
+            if (DOM.btnMore.style.display !== 'none') DOM.btnMore.innerText = '其他计算';
+            DOM.overlay.classList.remove('is-visible');
         }
 
         function generateMoreMenuItems(currentPageId) {
-            var container = document.getElementById('moreMenuItemsContainer');
+            var container = DOM.menuContainer;
             container.innerHTML = '';
             var otherPages = [1, 2, 3, 4].filter(function(id) { return id != currentPageId; });
 
             var frag = document.createDocumentFragment();
-            otherPages.forEach(function(pageId) {
+            for (var i = 0; i < otherPages.length; i++) {
+                var pageId = otherPages[i];
                 var btn = document.createElement('button');
                 btn.className = 'overlay-nav-btn';
                 btn.setAttribute('data-page', pageId);
@@ -758,19 +841,20 @@
                     '</div>' +
                     PAGE_CONFIG[pageId].title.replace('计算', '');
                 frag.appendChild(btn);
-            });
+            }
             container.appendChild(frag);
 
-            container.querySelectorAll('.overlay-nav-btn').forEach(function(btn) {
-                btn.addEventListener('click', function() {
+            var btns = container.querySelectorAll('.overlay-nav-btn');
+            for (var j = 0; j < btns.length; j++) {
+                btns[j].addEventListener('click', function() {
                     var pid = parseInt(this.getAttribute('data-page'));
                     closeMoreMenu();
                     goToPage(pid, true);
                 }, { passive: true });
-            });
+            }
         }
 
-        // --- 坡长计算模式切换 ---
+        // ===== 坡长计算模式切换 =====
         function switchSlopeMode(mode) {
             var isDiff = mode === 'diff';
             currentSlopeMode = mode;
@@ -792,10 +876,11 @@
                         heightDiv.classList.remove('mode-section-out');
                         heightBtns.style.display = 'none';
                         heightBtns.classList.remove('mode-btn-up', 'mode-btn-down');
-                        ['p1h_slope_height', 'p1h_slope_bottom'].forEach(function(id) {
-                            var el = document.getElementById(id);
-                            if (el) { el.value = ''; updateClearButtonState(id); }
-                        });
+                        var hInputs = ['p1h_slope_height', 'p1h_slope_bottom'];
+                        for (var i = 0; i < hInputs.length; i++) {
+                            var el = document.getElementById(hInputs[i]);
+                            if (el) { el.value = ''; updateClearButtonState(hInputs[i]); }
+                        }
                         clearResult('res1_height');
                         diffDiv.style.display = '';
                         diffDiv.classList.add('mode-section-in');
@@ -818,10 +903,8 @@
                         diffDiv.classList.remove('mode-section-out');
                         diffBtns.style.display = 'none';
                         diffBtns.classList.remove('mode-btn-up', 'mode-btn-down');
-                        ['p1_slope_len'].forEach(function(id) {
-                            var el = document.getElementById(id);
-                            if (el) { el.value = ''; updateClearButtonState(id); }
-                        });
+                        var el = document.getElementById('p1_slope_len');
+                        if (el) { el.value = ''; updateClearButtonState('p1_slope_len'); }
                         clearResult('res1_diff');
                         heightDiv.style.display = '';
                         heightDiv.classList.add('mode-section-in');
@@ -836,8 +919,7 @@
             }
         }
 
-        // --- 语音与震动系统 ---
-
+        // ===== 语音与震动系统 =====
         function vibrate() {
             if (!vibrateEnabled) return;
             try {
@@ -851,6 +933,9 @@
 
         function convertNumberToChinese(text) {
             var numberRegex = /(\d+(\.\d+)?)/g;
+            var digits = {'0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
+            var units = ['十', '百', '千', '万', '亿'];
+
             return text.replace(numberRegex, function(match) {
                 var parts = match.split('.');
                 var integerPart = parts[0];
@@ -858,8 +943,6 @@
                 var result = '';
 
                 if (integerPart && integerPart !== '0') {
-                    var digits = {'0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
-                    var units = ['十', '百', '千', '万', '亿'];
                     var numStr = integerPart.replace(/^0+/, '');
                     if (!numStr) numStr = '0';
 
@@ -893,9 +976,8 @@
                 if (decimalPart) {
                     if (!result) result = '零';
                     result += '点';
-                    var digits = {'0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
-                    for (var i = 0; i < decimalPart.length; i++) {
-                        result += digits[decimalPart[i]];
+                    for (var j = 0; j < decimalPart.length; j++) {
+                        result += digits[decimalPart[j]];
                     }
                 }
 
@@ -930,9 +1012,8 @@
 
         function speakNumber(text) {
             if (!voiceEnabled) return;
-            ensureAudioContext();
 
-            if (!window.speechSynthesis) {
+            if (!DOM.speechAvailable) {
                 fallbackBeep();
                 return;
             }
@@ -949,26 +1030,29 @@
                 fallbackBeep();
             }
 
-            ['headerVoiceToggle', 'overlayVoiceToggle', 'bottomVoiceToggle'].forEach(function(id) {
-                var btn = document.getElementById(id);
+            var voiceBtns = [DOM.hVoiceToggle, DOM.ovVoiceToggle, DOM.bvToggle];
+            for (var i = 0; i < voiceBtns.length; i++) {
+                var btn = voiceBtns[i];
                 if (btn) {
                     btn.classList.add('speaking');
-                    setTimeout(function() { btn.classList.remove('speaking'); }, 500);
+                    (function(b) { setTimeout(function() { b.classList.remove('speaking'); }, 500); })(btn);
                 }
-            });
+            }
         }
 
         function toggleVoice() {
             voiceEnabled = !voiceEnabled;
-            ensureAudioContext();
             var updateBtn = function(btn) {
                 if (!btn) return;
                 btn.className = 'header-toggle-btn ' + (voiceEnabled ? 'active voice-active' : '');
                 btn.innerHTML = voiceEnabled ? '🔊' : '🔇';
             };
-            updateBtn(document.getElementById('headerVoiceToggle'));
-            updateBtn(document.getElementById('overlayVoiceToggle'));
-            updateBtn(document.getElementById('bottomVoiceToggle'));
+            updateBtn(DOM.hVoiceToggle);
+            updateBtn(DOM.ovVoiceToggle);
+            if (DOM.bvToggle) {
+                DOM.bvToggle.className = 'voice-toggle-btn ' + (voiceEnabled ? 'voice-on' : 'voice-off');
+                DOM.bvToggle.innerHTML = voiceEnabled ? '🔊' : '🔇';
+            }
 
             if (voiceEnabled) {
                 speakNumber('语音播报已打开');
@@ -984,8 +1068,8 @@
                 btn.className = 'header-toggle-btn ' + (vibrateEnabled ? 'active vibrate-active' : '');
                 btn.innerHTML = '📳';
             };
-            updateBtn(document.getElementById('headerVibrateToggle'));
-            updateBtn(document.getElementById('overlayVibrateToggle'));
+            updateBtn(DOM.hvToggle);
+            updateBtn(DOM.ovToggle);
 
             if (voiceEnabled) {
                 speakNumber(vibrateEnabled ? '震动已打开' : '震动已关闭');
@@ -993,7 +1077,7 @@
             if (vibrateEnabled) vibrate();
         }
 
-        // 事件监听器管理
+        // ===== 事件监听器管理（使用事件委托 + 被动监听优化性能）=====
         function attachAllEventListeners() {
             document.body.addEventListener('click', function(e) {
                 var target = e.target.closest('button');
@@ -1049,10 +1133,24 @@
                 }
             }, { passive: true });
 
+            // 清除按钮事件（触摸/鼠标去重，防止混合设备双重触发）
+            function handleClearAction(clearBtn) {
+                if (clearBtn.classList.contains('disabled')) return;
+                var inputId = clearBtn.id.replace('_clear', '');
+                var input = document.getElementById(inputId);
+                if (!input) return;
+                vibrate();
+                speakNumber('清空');
+                input.value = '';
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                updateClearButtonState(inputId);
+            }
+
             document.body.addEventListener('touchstart', function(e) {
                 var clearBtn = e.target.closest('.clear-btn');
                 if (!clearBtn) return;
                 if (clearBtn.classList.contains('disabled')) return;
+                _lastTouchTime = Date.now();
 
                 var inputId = clearBtn.id.replace('_clear', '');
                 var input = document.getElementById(inputId);
@@ -1072,24 +1170,13 @@
             document.body.addEventListener('touchend', function(e) {
                 var clearBtn = e.target.closest('.clear-btn');
                 if (!clearBtn) return;
-                if (clearBtn.classList.contains('disabled')) return;
-
                 clearTimeout(longPressTimer);
                 if (longPressTriggered) {
                     e.stopPropagation();
                     e.preventDefault();
                     return;
                 }
-
-                var inputId = clearBtn.id.replace('_clear', '');
-                var input = document.getElementById(inputId);
-                if (!input) return;
-
-                vibrate();
-                speakNumber('清空');
-                input.value = '';
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                updateClearButtonState(inputId);
+                handleClearAction(clearBtn);
             }, { passive: true });
 
             document.body.addEventListener('touchcancel', function(e) {
@@ -1102,6 +1189,8 @@
                 var clearBtn = e.target.closest('.clear-btn');
                 if (!clearBtn) return;
                 if (clearBtn.classList.contains('disabled')) return;
+                // 去重：如果最近 300ms 内有触摸事件，跳过鼠标处理
+                if (Date.now() - _lastTouchTime < 300) return;
 
                 var inputId = clearBtn.id.replace('_clear', '');
                 var input = document.getElementById(inputId);
@@ -1122,6 +1211,7 @@
                 var clearBtn = e.target.closest('.clear-btn');
                 if (!clearBtn) return;
                 if (clearBtn.classList.contains('disabled')) return;
+                if (Date.now() - _lastTouchTime < 300) return;
 
                 clearTimeout(longPressTimer);
                 if (longPressTriggered) {
@@ -1129,16 +1219,7 @@
                     e.preventDefault();
                     return;
                 }
-
-                var inputId = clearBtn.id.replace('_clear', '');
-                var input = document.getElementById(inputId);
-                if (!input) return;
-
-                vibrate();
-                speakNumber('清空');
-                input.value = '';
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                updateClearButtonState(inputId);
+                handleClearAction(clearBtn);
             });
 
             document.body.addEventListener('mouseleave', function(e) {
@@ -1148,7 +1229,7 @@
             });
         }
 
-        // 输入处理逻辑
+        // ===== 输入处理逻辑 =====
         function handleInputFocus(input) {
             var id = input.id;
             vibrate();
@@ -1172,6 +1253,12 @@
             vibrate();
             var id = input.id;
 
+            // 优化：语音关闭时跳过所有语音处理
+            if (!voiceEnabled) {
+                updateClearButtonState(id);
+                return;
+            }
+
             if (isSpeakingFullNumber && window.speechSynthesis) {
                 window.speechSynthesis.cancel();
                 isSpeakingFullNumber = false;
@@ -1179,8 +1266,6 @@
 
             lastInputValue[id] = input.value;
             updateClearButtonState(id);
-
-            if (!voiceEnabled) return;
 
             var char = e.data;
             var inputType = e.inputType;
@@ -1248,30 +1333,32 @@
         }
 
         function animateInputClear(ids) {
-            ids.forEach(function(id) {
+            for (var i = 0; i < ids.length; i++) {
+                var id = ids[i];
                 var input = document.getElementById(id);
                 var row = input ? input.closest('.input-row') : null;
                 if (row) {
                     row.classList.add('clearing');
-                    setTimeout(function() {
-                        input.value = '';
-                        lastInputValue[id] = '';
-                        inputFocusValue[id] = '';
-                        inputBuffer[id] = '';
-                        inputLocked[id] = false;
-                        if (inputBufferTimer[id]) {
-                            clearTimeout(inputBufferTimer[id]);
-                            inputBufferTimer[id] = null;
-                        }
-                        updateClearButtonState(id);
-                        row.classList.remove('clearing');
-                    }, 220);
+                    (function(inp, r, inputId) {
+                        setTimeout(function() {
+                            inp.value = '';
+                            lastInputValue[inputId] = '';
+                            inputFocusValue[inputId] = '';
+                            inputBuffer[inputId] = '';
+                            inputLocked[inputId] = false;
+                            if (inputBufferTimer[inputId]) {
+                                clearTimeout(inputBufferTimer[inputId]);
+                                inputBufferTimer[inputId] = null;
+                            }
+                            updateClearButtonState(inputId);
+                            r.classList.remove('clearing');
+                        }, 220);
+                    })(input, row, id);
                 }
-            });
+            }
         }
 
-        // --- 计算逻辑 ---
-
+        // ===== 计算逻辑 =====
         function renderResult(containerId, title, valueHTML, values, pageId) {
             var container = document.getElementById(containerId);
             if (!container) return;
@@ -1311,44 +1398,48 @@
         // 无声淡出清除所有页面
         var fadeClearTimer = null;
         function silentFadeClear() {
-            if (fadeClearTimer) { clearTimeout(fadeClearTimer); }
+            if (fadeClearTimer) { clearTimeout(fadeClearTimer); fadeClearTimer = null; }
             var hasTargets = false;
-            document.querySelectorAll('input[type="number"]').forEach(function(input) {
-                if (input.value.trim()) {
-                    var row = input.closest('.input-row');
+            var allInputs = document.querySelectorAll('input[type="number"]');
+            for (var i = 0; i < allInputs.length; i++) {
+                if (allInputs[i].value.trim()) {
+                    var row = allInputs[i].closest('.input-row');
                     if (row) { row.classList.add('fade-clear'); hasTargets = true; }
                 }
-            });
-            document.querySelectorAll('[id^="res"]').forEach(function(res) {
-                if (!res.classList.contains('hidden') && res.innerHTML.trim()) {
-                    res.classList.add('fade-clear');
+            }
+            var allRes = document.querySelectorAll('[id^="res"]');
+            for (var j = 0; j < allRes.length; j++) {
+                if (!allRes[j].classList.contains('hidden') && allRes[j].innerHTML.trim()) {
+                    allRes[j].classList.add('fade-clear');
                     hasTargets = true;
                 }
-            });
+            }
             if (!hasTargets) return;
             fadeClearTimer = setTimeout(function() {
-                document.querySelectorAll('input[type="number"]').forEach(function(input) {
-                    input.value = '';
-                    updateClearButtonState(input.id);
-                });
-                document.querySelectorAll('.fade-clear').forEach(function(el) {
-                    el.classList.remove('fade-clear');
-                });
-                document.querySelectorAll('[id^="res"]').forEach(function(res) {
-                    res.classList.add('hidden');
-                    res.innerHTML = '';
-                });
+                var inputs = document.querySelectorAll('input[type="number"]');
+                for (var k = 0; k < inputs.length; k++) {
+                    inputs[k].value = '';
+                    updateClearButtonState(inputs[k].id);
+                }
+                var fadeEls = document.querySelectorAll('.fade-clear');
+                for (var m = 0; m < fadeEls.length; m++) {
+                    fadeEls[m].classList.remove('fade-clear');
+                }
+                var results = document.querySelectorAll('[id^="res"]');
+                for (var n = 0; n < results.length; n++) {
+                    results[n].classList.add('hidden');
+                    results[n].innerHTML = '';
+                }
                 currentCalculation = { inputs: null, result: null, pageId: null };
+                fadeClearTimer = null;
             }, 350);
         }
 
-        // --- 坡长计算：已知高度差 ---
+        // ===== 坡长计算：已知高度差 =====
         function calcSlopeDiff() {
             if (isAnimating) return;
-            var ratioEl = document.getElementById('p1_slope_ratio');
-            var lenEl = document.getElementById('p1_slope_len');
-            var ratioVal = ratioEl.value.trim();
-            var lenVal = lenEl.value.trim();
+            var ratioVal = document.getElementById('p1_slope_ratio').value.trim();
+            var lenVal = document.getElementById('p1_slope_len').value.trim();
 
             if (!ratioVal) {
                 if (voiceEnabled) speakNumber('请输入: 坡比');
@@ -1383,15 +1474,12 @@
             }
         }
 
-        // --- 坡长计算：已知坡高和坡底 ---
+        // ===== 坡长计算：已知坡高和坡底 =====
         function calcSlopeHeight() {
             if (isAnimating) return;
-            var ratioEl = document.getElementById('p1_slope_ratio');
-            var heightEl = document.getElementById('p1h_slope_height');
-            var bottomEl = document.getElementById('p1h_slope_bottom');
-            var ratioVal = ratioEl.value.trim();
-            var heightVal = heightEl.value.trim();
-            var bottomVal = bottomEl.value.trim();
+            var ratioVal = document.getElementById('p1_slope_ratio').value.trim();
+            var heightVal = document.getElementById('p1h_slope_height').value.trim();
+            var bottomVal = document.getElementById('p1h_slope_bottom').value.trim();
 
             if (!ratioVal) {
                 if (voiceEnabled) speakNumber('请输入: 坡比');
@@ -1421,9 +1509,9 @@
 
             var resVal = '坡系数=' + coefficient;
             if (heightVal && bottomVal) {
-                var height = parseFloat(heightVal);
-                var bottom = parseFloat(bottomVal);
-                var slopeDiff = height - bottom;
+                var h = parseFloat(heightVal);
+                var b = parseFloat(bottomVal);
+                var slopeDiff = h - b;
                 var result = (coefficient * slopeDiff).toFixed(3);
                 resVal += '<br>坡高度差=' + slopeDiff.toFixed(3) + '米<br>最终坡长=' + result + '米';
             }
@@ -1438,7 +1526,7 @@
             }
         }
 
-        // --- 面积与砖块 ---
+        // ===== 面积与砖块 =====
         function calcPage2() {
             if (isAnimating) return;
             var inputs = [
@@ -1489,7 +1577,7 @@
             }
         }
 
-        // --- 土方量计算 ---
+        // ===== 土方量计算 =====
         function calcPage3() {
             if (isAnimating) return;
             var inputs = [
@@ -1535,7 +1623,7 @@
             }
         }
 
-        // --- 缓坡分段计算 ---
+        // ===== 缓坡分段计算 =====
         function calcPage4() {
             if (isAnimating) return;
             var inputs = [
@@ -1577,8 +1665,8 @@
             } else {
                 var step = parseFloat(document.getElementById('p4_step').value);
                 var segmentCount = len / step;
-                var segmentDiff = (diff / segmentCount).toFixed(3);
-                resVal = '坡一共分为' + formatNumber(segmentCount) + '段<br>每隔' + formatNumber(step) + '米，抬高' + segmentDiff + '米';
+                var segmentDiff2 = (diff / segmentCount).toFixed(3);
+                resVal = '坡一共分为' + formatNumber(segmentCount) + '段<br>每隔' + formatNumber(step) + '米，抬高' + segmentDiff2 + '米';
             }
             renderResult('res4', '计算结果', formatColoredResult(resVal), values, 4);
         }
@@ -1633,27 +1721,27 @@
             return digits[char] || char;
         }
 
-
-
-        // --- 初始化 ---
+        // ===== 初始化 =====
         function initApp() {
-            var pages = document.querySelectorAll('.page');
+            // 缓存 DOM 引用
+            cacheDOM();
+
+            var pages = DOM.pages;
             for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
             document.getElementById('page1').classList.add('active');
             updateHeader(1);
 
             vibrateEnabled = true;
-            var hv = document.getElementById('headerVibrateToggle');
-            var ov = document.getElementById('overlayVibrateToggle');
-            if (hv) { hv.classList.add('active', 'vibrate-active'); }
-            if (ov) { ov.classList.add('active', 'vibrate-active'); }
+            if (DOM.hvToggle) { DOM.hvToggle.classList.add('active', 'vibrate-active'); }
+            if (DOM.ovToggle) { DOM.ovToggle.classList.add('active', 'vibrate-active'); }
 
             attachAllEventListeners();
 
-            document.querySelectorAll('.clear-btn').forEach(function(btn) {
-                var inputId = btn.id.replace('_clear', '');
+            var clearBtns = document.querySelectorAll('.clear-btn');
+            for (var j = 0; j < clearBtns.length; j++) {
+                var inputId = clearBtns[j].id.replace('_clear', '');
                 updateClearButtonState(inputId);
-            });
+            }
         }
 
         if (document.readyState === 'loading') {
@@ -1662,55 +1750,210 @@
             initApp();
         }
 
-        // ===== PWA Service Worker 注册 =====
+        // ===== PWA Service Worker 注册（立即执行，离线优先）=====
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('./service-worker.js').then(function(reg) {
-                    console.log('SW registered:', reg.scope);
-                }).catch(function(err) {
-                    console.log('SW registration failed:', err);
-                });
+            navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).then(function(reg) {
+                if (reg.installing) {
+                    reg.installing.addEventListener('statechange', function() {
+                        if (reg.installing.state === 'activated') {
+                            console.log('SW activated, offline ready');
+                        }
+                    });
+                }
+                console.log('SW registered');
+            }).catch(function(err) {
+                console.log('SW failed:', err);
             });
         }
 
-        // ===== PWA 启动动画 =====
+        // ===== 离线状态监听 =====
+        (function(){
+            function updateOnlineStatus() {
+                var el = document.getElementById('offlineHint');
+                if (!navigator.onLine) {
+                    if (!el) {
+                        el = document.createElement('div');
+                        el.id = 'offlineHint';
+                        el.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#ff9800;color:#fff;text-align:center;padding:6px;font-size:13px;font-weight:600;';
+                        el.textContent = '📡 当前离线模式，所有功能正常使用';
+                        document.body.appendChild(el);
+                        setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 3000);
+                    }
+                }
+            }
+            window.addEventListener('offline', updateOnlineStatus);
+            if (!navigator.onLine) {
+                document.addEventListener('DOMContentLoaded', updateOnlineStatus);
+            }
+        })();
+
+        // ===== PWA 启动动画（含兜底超时，防止低性能设备卡死）=====
         (function() {
-            // 判断是否从桌面图标启动（standalone 模式）
-            var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-                               window.navigator.standalone === true;
+            function isStandalone(){
+                try{
+                    if(window.matchMedia('(display-mode:standalone)').matches) return true;
+                    if(window.matchMedia('(display-mode:fullscreen)').matches) return true;
+                    if(window.matchMedia('(display-mode:minimal-ui)').matches) return true;
+                }catch(e){}
+                if(window.navigator.standalone===true) return true;
+                if(document.referrer===''&&!window.matchMedia('(display-mode:browser)').matches) return true;
+                return false;
+            }
+            var isPWA_mode = isStandalone();
 
-            if (isStandalone) {
+            function dismissSplash() {
+                var splash = document.getElementById('pwaSplash');
+                if (!splash) return;
+                splash.classList.add('fade-out');
+                document.body.classList.remove('pwa-loading');
+                document.body.classList.add('pwa-loaded');
+                setTimeout(function() {
+                    if (splash.parentNode) splash.parentNode.removeChild(splash);
+                    document.body.classList.remove('pwa-loading', 'pwa-loaded');
+                }, 800);
+            }
+
+            if (isPWA_mode) {
                 document.body.classList.add('pwa-loading');
+                var splashDismissed = false;
+                var safeDismiss = function() {
+                    if (splashDismissed) return;
+                    splashDismissed = true;
+                    dismissSplash();
+                };
 
-                // 等待页面加载完成后执行动画
                 window.addEventListener('load', function() {
-                    var splash = document.getElementById('pwaSplash');
-
-                    // 1.2秒后开始淡出 splash，同时模糊→清晰
-                    setTimeout(function() {
-                        if (splash) {
-                            splash.classList.add('fade-out');
-                        }
-                        document.body.classList.remove('pwa-loading');
-                        document.body.classList.add('pwa-loaded');
-
-                        // 动画结束后移除 splash 元素
-                        setTimeout(function() {
-                            if (splash && splash.parentNode) {
-                                splash.parentNode.removeChild(splash);
-                            }
-                            document.body.classList.remove('pwa-loading', 'pwa-loaded');
-                        }, 800);
-                    }, 1200);
+                    setTimeout(safeDismiss, 1200);
                 });
+                // 兜底：无论如何 5 秒后强制关闭 splash，防止卡死
+                setTimeout(safeDismiss, 5000);
             } else {
-                // 非 standalone 模式，直接移除 splash
                 var splash = document.getElementById('pwaSplash');
                 if (splash && splash.parentNode) {
                     splash.parentNode.removeChild(splash);
                 }
             }
         })();
+    </script>
+
+    <!-- PWA 安装横幅 -->
+    <div id="pwaBar">
+        <div class="pwa-row">
+            <img class="pwa-ico" src="./icon-192.png" alt="">
+            <div class="pwa-inf">
+                <div class="pwa-nm">工程坡计算器</div>
+                <div class="pwa-hint">安装到桌面，随时离线使用</div>
+            </div>
+        </div>
+        <div class="pwa-acts">
+            <button class="pwa-btn pwa-btn-no" onclick="pwaDismiss()">稍后</button>
+            <button class="pwa-btn pwa-btn-go" onclick="pwaInstall()">安装</button>
+        </div>
+    </div>
+    <!-- 全平台安装引导 -->
+    <div id="iosGuide" onclick="iosClose(event)">
+        <div class="ios-card" onclick="event.stopPropagation()">
+            <h3>📲 添加到主屏幕</h3>
+            <div id="iosGuideBody">
+                <div class="ios-step"><div class="ios-num">1</div><div>点击底部 <strong>分享</strong> 按钮 ⬆️</div></div>
+                <div class="ios-step"><div class="ios-num">2</div><div>找到 <strong>"添加到主屏幕"</strong></div></div>
+                <div class="ios-step"><div class="ios-num">3</div><div>点击 <strong>"添加"</strong> 完成安装</div></div>
+            </div>
+            <button class="ios-close" onclick="iosClose()">我知道了</button>
+        </div>
+    </div>
+
+    <script>
+    /* ===== PWA 安装逻辑（兼容全品牌浏览器）===== */
+    (function(){
+        var deferredPrompt=null;
+        var ua=navigator.userAgent;
+        var isIOS=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream;
+        var isAndroid=/Android/.test(ua);
+        var isHarmonyOS=/HarmonyOS/.test(ua);
+
+        (function(){
+            var body=document.getElementById('iosGuideBody');
+            if(!body) return;
+            if(isIOS){
+                body.innerHTML='<div class="ios-step"><div class="ios-num">1</div><div>点击底部 <strong>分享</strong> 按钮 ⬆️</div></div><div class="ios-step"><div class="ios-num">2</div><div>找到 <strong>"添加到主屏幕"</strong></div></div><div class="ios-step"><div class="ios-num">3</div><div>点击 <strong>"添加"</strong> 完成安装</div></div>';
+            }else if(isHarmonyOS){
+                body.innerHTML='<div class="ios-step"><div class="ios-num">1</div><div>点击右上角 <strong>⋮</strong> 菜单按钮</div></div><div class="ios-step"><div class="ios-num">2</div><div>选择 <strong>"添加到桌面"</strong></div></div><div class="ios-step"><div class="ios-num">3</div><div>确认 <strong>"添加"</strong> 完成安装</div></div>';
+            }else if(/UCBrowser/.test(ua)){
+                body.innerHTML='<div class="ios-step"><div class="ios-num">1</div><div>点击底部 <strong>☰</strong> 菜单</div></div><div class="ios-step"><div class="ios-num">2</div><div>选择 <strong>"工具"</strong> → <strong>"添加到桌面"</strong></div></div><div class="ios-step"><div class="ios-num">3</div><div>确认添加即可</div></div>';
+            }else if(/Quark/.test(ua)){
+                body.innerHTML='<div class="ios-step"><div class="ios-num">1</div><div>点击底部 <strong>☰</strong> 菜单</div></div><div class="ios-step"><div class="ios-num">2</div><div>选择 <strong>"添加到桌面"</strong></div></div><div class="ios-step"><div class="ios-num">3</div><div>确认添加即可</div></div>';
+            }else if(isAndroid){
+                body.innerHTML='<div class="ios-step"><div class="ios-num">1</div><div>点击右上角 <strong>⋮</strong> 菜单按钮</div></div><div class="ios-step"><div class="ios-num">2</div><div>选择 <strong>"添加到桌面"</strong> 或 <strong>"安装应用"</strong></div></div><div class="ios-step"><div class="ios-num">3</div><div>确认 <strong>"添加"</strong> 完成安装</div></div>';
+            }
+        })();
+
+        function isPWA(){
+            try{
+                if(window.matchMedia('(display-mode:standalone)').matches) return true;
+                if(window.matchMedia('(display-mode:fullscreen)').matches) return true;
+                if(window.matchMedia('(display-mode:minimal-ui)').matches) return true;
+            }catch(e){}
+            if(window.navigator.standalone===true) return true;
+            try{
+                if(!window.matchMedia('(display-mode:browser)').matches&&document.referrer==='') return true;
+            }catch(e){}
+            if(/HarmonyOS/.test(ua)&&window.outerWidth===window.innerWidth&&window.outerHeight===window.innerHeight) return true;
+            if(/MiuiBrowser/.test(ua)&&document.referrer==='') return true;
+            if(/OppoBrowser|HeyTapBrowser/.test(ua)&&document.referrer==='') return true;
+            if(/VivoBrowser/.test(ua)&&document.referrer==='') return true;
+            if(/HuaweiBrowser/.test(ua)&&document.referrer==='') return true;
+            if(/SamsungBrowser/.test(ua)&&document.referrer==='') return true;
+            if(/UCBrowser|Quark/.test(ua)&&document.referrer==='') return true;
+            if(/VIA/.test(ua)&&document.referrer==='') return true;
+            return false;
+        }
+
+        var dismissed=localStorage.getItem('pwa3261_dismiss');
+
+        window.addEventListener('beforeinstallprompt',function(e){
+            e.preventDefault();
+            deferredPrompt=e;
+            if(!isPWA()&&!dismissed) showBar();
+        });
+        window.addEventListener('appinstalled',function(){hideBar();deferredPrompt=null;localStorage.setItem('pwa3261_dismiss','1')});
+
+        function showBar(){document.getElementById('pwaBar').classList.add('show')}
+        function hideBar(){document.getElementById('pwaBar').classList.remove('show')}
+
+        window.pwaDismiss=function(){localStorage.setItem('pwa3261_dismiss','1');dismissed='1';hideBar()};
+        window.pwaInstall=function(){
+            if(deferredPrompt){
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function(c){if(c.outcome==='accepted'){hideBar();localStorage.setItem('pwa3261_dismiss','1')}deferredPrompt=null});
+            }else{
+                document.getElementById('iosGuide').classList.add('show');
+            }
+        };
+        window.iosClose=function(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('iosGuide').classList.remove('show')};
+
+        if(!isPWA()&&!dismissed){
+            setTimeout(function(){
+                if(!deferredPrompt&&!isPWA()&&!dismissed) showBar();
+            },2500);
+        }
+    })();
+
+    /* ===== 首页按钮 & 导航按钮点击回弹 ===== */
+    (function(){
+        function bounce(el,cls){
+            el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
+            setTimeout(function(){el.classList.remove(cls)},400);
+        }
+        var homeBtn=document.getElementById('btnHome');
+        if(homeBtn){
+            homeBtn.addEventListener('click',function(){bounce(this,'hb-click')});
+        }
+        var navBtns = document.querySelectorAll('.nav-btn-main');
+        for (var i = 0; i < navBtns.length; i++) {
+            (function(b){b.addEventListener('click',function(){bounce(this,'nb-click')});})(navBtns[i]);
+        }
+    })();
     </script>
 </body>
 </html>
